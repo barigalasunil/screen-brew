@@ -1,0 +1,34 @@
+# Draft metadata for submitting to https://gitlab.com/fdroid/fdroiddata
+# (file goes in the metadata/ folder of that repo). Replace barigalasunil.
+Categories:
+  - System
+License: MIT
+AuthorName: Sunil Barigala
+WebSite: https://github.com/barigalasunil/screen-brew
+SourceCode: https://github.com/barigalasunil/screen-brew
+IssueTracker: https://github.com/barigalasunil/screen-brew/issues
+
+AutoName: Screen Brew
+Summary: Keep your screen awake from a Quick Settings tile
+Description: |-
+  Screen Brew keeps your screen from locking for a time you choose, straight
+  from the Quick Settings tile. Tap the tile to cycle 5, 15, 30, 60 minutes or
+  until off. A countdown shows in the notification only while it is active.
+
+  No internet permission, no ads, no tracking.
+
+RepoType: git
+Repo: https://github.com/barigalasunil/screen-brew.git
+
+Builds:
+  - versionName: '1.3'
+    versionCode: 4
+    commit: v1.3
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.3'
+CurrentVersionCode: 4
