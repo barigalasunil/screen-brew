@@ -15,11 +15,12 @@ class AwakeService : Service() {
     companion object {
         const val ACTION_STOP = "com.sunilbarigala.screenbrew.STOP"
         const val EXTRA_MINUTES = "minutes"   // 0 = until turned off
-        private const val CHANNEL = "awake"
+        private const val CHANNEL = "screenbrew_timer"  // new id: old "awake" channel was LOW importance
         private const val NOTIF_ID = 1
 
         @Volatile var endAt = 0L        // 0 = off, Long.MAX_VALUE = indefinite
         @Volatile var minutes = 0
+        @Volatile var running = false   // true only once the service really started
 
         fun isActive() = endAt == Long.MAX_VALUE || endAt > System.currentTimeMillis()
 
@@ -66,6 +67,9 @@ class AwakeService : Service() {
             startForeground(NOTIF_ID, note)
         }
 
+        running = true
+        try { getSystemService(NotificationManager::class.java).cancel(2) } catch (_: Throwable) {}
+
         handler.removeCallbacks(stopRunnable)
         wakeLock?.let { if (it.isHeld) it.release() }
 
@@ -81,6 +85,7 @@ class AwakeService : Service() {
         handler.removeCallbacks(stopRunnable)
         wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
+        running = false
         end()
         try { stopForeground(STOP_FOREGROUND_REMOVE) } catch (_: Throwable) {}
         stopSelf()
@@ -91,6 +96,7 @@ class AwakeService : Service() {
     }
 
     override fun onDestroy() {
+        running = false
         handler.removeCallbacks(stopRunnable)
         wakeLock?.let { if (it.isHeld) it.release() }
         end()
@@ -99,9 +105,19 @@ class AwakeService : Service() {
 
     private fun createChannel() {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Screen Brew", NotificationManager.IMPORTANCE_LOW)
-        )
+        // Remove the old low-importance channel from earlier versions (ignored if in use).
+        try { nm.deleteNotificationChannel("awake") } catch (_: Throwable) {}
+        val channel = NotificationChannel(
+            CHANNEL, "Screen Brew timer", NotificationManager.IMPORTANCE_DEFAULT
+        ).apply {
+            description = "Shows the screen-awake countdown while Screen Brew is on"
+            setSound(null, null)          // no sound
+            enableVibration(false)        // no buzz
+            enableLights(false)
+            setShowBadge(false)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        }
+        nm.createNotificationChannel(channel)
     }
 
     private fun buildNotification(mins: Int): Notification {
@@ -128,6 +144,8 @@ class AwakeService : Service() {
             .setSmallIcon(R.drawable.ic_brew)
             .setContentTitle("Screen is staying awake")
             .setContentText(if (mins > 0) "Timer running" else "Until you turn it off")
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setCategory(Notification.CATEGORY_SERVICE)
             .setStyle(Notification.DecoratedCustomViewStyle())
             .setCustomContentView(rv)
             .setShowWhen(false)

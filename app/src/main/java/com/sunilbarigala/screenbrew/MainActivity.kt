@@ -201,11 +201,12 @@ class MainActivity : Activity() {
         val nm = getSystemService(NotificationManager::class.java)
         val pm = getSystemService(PowerManager::class.java)
         val report = listOf(
-            "Screen Brew 1.3",
+            "Screen Brew 1.4",
             "Device: ${Build.MANUFACTURER} ${Build.MODEL}",
             "Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
             "Notification permission: ${notifGranted()}",
             "Notifications enabled in system: ${nm.areNotificationsEnabled()}",
+            "Timer channel: ${nm.getNotificationChannel("screenbrew_timer")?.let { "importance=${it.importance}, lockscreen=${it.lockscreenVisibility}" } ?: "not created yet"}",
             "Battery unrestricted: ${pm.isIgnoringBatteryOptimizations(packageName)}",
             "Awake active now: ${AwakeService.isActive()}",
             "App opened: ${last("app_open")}",
@@ -213,6 +214,10 @@ class MainActivity : Activity() {
             "Tile listening: ${last("tile_listening")}",
             "Tile click: ${last("tile_click")}",
             "Tile text: ${last("tile_text")}",
+            "Direct start blocked: ${last("fgs_blocked")}",
+            "Start via activity: ${last("start_via_activity")}",
+            "Watchdog: ${last("watchdog")}",
+            "Tap-to-start prompt: ${last("prompt_shown")}",
             "Service start: ${last("service_start")}",
             "Wake lock: ${last("wakelock")}",
             "Last error: ${DiagLog.get(this, "error") ?: "none"}"
@@ -302,9 +307,9 @@ class MainActivity : Activity() {
             tilePill("Wi-Fi", "On", false),
             tilePill("Screen Brew", "15 min", true),
             tilePill("Bluetooth", "Off", false)))
-        c2.addView(tv("5 min → 15 min → 30 min → 1 hr → Until off → Off",
+        c2.addView(tv("5 min → 15 → 30 → 1 hr → Until off",
             15f, true, brown, 4))
-        c2.addView(tv("While it's on, the tile counts down the time left.",
+        c2.addView(tv("The tile counts down the time left. Tap once more after \"Until off\" to turn it off.",
             14f, false, Color.GRAY, 6))
 
         val c3 = stepCard(3, "Watch the countdown")
@@ -316,8 +321,11 @@ class MainActivity : Activity() {
             top = 8))
 
         content.addView(tv(
-            "Tip: if your phone stops Screen Brew early, set the app's battery usage to " +
-                "\"Unrestricted\" in Settings → Apps → Screen Brew.",
+            "Tips: if your phone stops Screen Brew early, set the app's battery usage to " +
+                "\"Unrestricted\" in Settings → Apps → Screen Brew. If the tile does nothing " +
+                "while another app is open, allow \"Display pop-up windows while running in " +
+                "the background\" (or \"Background pop-ups\") for Screen Brew in your phone's " +
+                "app permissions.",
             13f, false, Color.GRAY, 16))
     }
 }

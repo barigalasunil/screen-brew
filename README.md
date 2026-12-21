@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="docs/screenshots/feature-graphic.png" alt="Screen Brew: keep your screen awake from a Quick Settings tile" width="100%">
+
+<br>
+
 # ☕ Screen Brew
 
 **Keep your screen awake from a Quick Settings tile. Tap, brew, done.**
@@ -28,6 +32,26 @@ You open a school bus or cab tracking link. You glance away for ten seconds. The
 Screen Brew fixes exactly that moment: switch it on from the notification drawer, track your ride, and it switches itself off when your timer ends. No digging through settings, no changing your system screen timeout.
 
 It's a one-night, vibe-coded build made to scratch a personal itch. 🫖
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01-add-tile.png" alt="Add the tile" width="19%">
+  <img src="docs/screenshots/02-set-time.png" alt="Tap to pick how long" width="19%">
+  <img src="docs/screenshots/03-countdown.png" alt="Live countdown in the notification" width="19%">
+  <img src="docs/screenshots/04-bus-tracking.png" alt="Track the bus hands-free" width="19%">
+  <img src="docs/screenshots/05-private.png" alt="Private by design" width="19%">
+</p>
+
+<sub>Illustrated mockups of the real flow. Real-device screenshots are welcome via pull request.</sub>
+
+## 📲 On a real phone
+
+<p align="center">
+  <img src="docs/screenshots/real-device.png" alt="Screen Brew on a vivo V50: tile countdown in Control Centre and notification on the lock screen" width="85%">
+</p>
+
+<sub>Captured on a vivo V50 (Android 16): the tile counting down in Control Centre, and the countdown notification on the lock screen.</sub>
 
 ## ✨ Features
 
@@ -85,6 +109,7 @@ It may behave differently on other phones, especially ones with aggressive batte
 
 - **Screen still locks / stops early:** set Screen Brew's battery usage to **Unrestricted** (Settings → Apps → Screen Brew → Battery) and allow autostart/background activity if your phone has that option.
 - **No notification:** allow notifications for Screen Brew, including its "Screen Brew" channel.
+- **Tile does nothing while another app is open:** allow **"Display pop-up windows while running in the background"** (also called *Background pop-ups*) for Screen Brew in your phone's app permissions. If that is blocked too, Screen Brew posts a **"Tap to keep your screen awake"** notification instead.
 - **Tile missing:** swipe down twice → edit icon → drag the tile in.
 - **Something's off?** Open the app and scroll to **Diagnostics**. Tap **Copy** and paste it into an issue.
 

@@ -1,0 +1,8 @@
+<resources>
+    <!-- Android 10+ : stop the phone's "force dark" from recolouring the app -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorBackground">@android:color/white</item>
+    </style>
+</resources>
