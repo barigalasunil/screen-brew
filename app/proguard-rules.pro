@@ -1,0 +1,5 @@
+﻿-keep class com.sunilbarigala.screenbrew.AwakeService { *; }
+-keep class com.sunilbarigala.screenbrew.AwakeTileService { *; }
+-keep class com.sunilbarigala.screenbrew.StartActivity { *; }
+-keep class com.sunilbarigala.screenbrew.MainActivity { *; }
+-keep class com.sunilbarigala.screenbrew.BrewApp { *; }
