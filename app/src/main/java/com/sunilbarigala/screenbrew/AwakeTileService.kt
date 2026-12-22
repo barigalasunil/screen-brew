@@ -15,9 +15,6 @@ import android.widget.Toast
 
 class AwakeTileService : TileService() {
 
-    // Minutes; 0 = until turned off. Tap cycles through these, then turns off.
-    private val steps = intArrayOf(5, 15, 30, 60, 0)
-
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
         override fun run() {
@@ -50,11 +47,13 @@ class AwakeTileService : TileService() {
         DiagLog.note(this, "tile_click",
             "active=${AwakeService.isActive()} minutes=${AwakeService.minutes}")
         try {
+            // The list comes from the user's settings (default 5, 15, 30, 60, until off).
+            val steps = DurationPrefs.steps(this)
             if (!AwakeService.isActive()) {
                 start(steps.first())
             } else {
-                val i = steps.indexOf(AwakeService.minutes)
-                if (i == -1 || i == steps.lastIndex) stop() else start(steps[i + 1])
+                val next = DurationPrefs.nextAfter(AwakeService.minutes, steps)
+                if (next == null) stop() else start(next)
             }
         } catch (t: Throwable) {
             AwakeService.end()

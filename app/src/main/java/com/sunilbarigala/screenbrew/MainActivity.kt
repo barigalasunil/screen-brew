@@ -7,6 +7,7 @@ import android.app.StatusBarManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
@@ -201,12 +202,13 @@ class MainActivity : Activity() {
         val nm = getSystemService(NotificationManager::class.java)
         val pm = getSystemService(PowerManager::class.java)
         val report = listOf(
-            "Screen Brew 1.4",
+            "Screen Brew 1.5",
             "Device: ${Build.MANUFACTURER} ${Build.MODEL}",
             "Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
             "Notification permission: ${notifGranted()}",
             "Notifications enabled in system: ${nm.areNotificationsEnabled()}",
             "Timer channel: ${nm.getNotificationChannel("screenbrew_timer")?.let { "importance=${it.importance}, lockscreen=${it.lockscreenVisibility}" } ?: "not created yet"}",
+            "Durations: ${DurationPrefs.cycleText(this)}",
             "Battery unrestricted: ${pm.isIgnoringBatteryOptimizations(packageName)}",
             "Awake active now: ${AwakeService.isActive()}",
             "App opened: ${last("app_open")}",
@@ -307,10 +309,14 @@ class MainActivity : Activity() {
             tilePill("Wi-Fi", "On", false),
             tilePill("Screen Brew", "15 min", true),
             tilePill("Bluetooth", "Off", false)))
-        c2.addView(tv("5 min → 15 → 30 → 1 hr → Until off",
-            15f, true, brown, 4))
-        c2.addView(tv("The tile counts down the time left. Tap once more after \"Until off\" to turn it off.",
+        c2.addView(tv(DurationPrefs.cycleText(this), 15f, true, brown, 4))
+        c2.addView(tv("The tile counts down the time left. Tap once more after the last step to turn it off.",
             14f, false, Color.GRAY, 6))
+        c2.addView(tv("Want different times? Long-press the tile, or:", 14f, false, Color.GRAY, 10))
+        c2.addView(Button(this).apply {
+            text = "Customize durations"
+            setOnClickListener { startActivity(Intent(this@MainActivity, SettingsActivity::class.java)) }
+        })
 
         val c3 = stepCard(3, "Watch the countdown")
         c3.addView(tv("While it's on, a notification shows the time left.", top = 8))

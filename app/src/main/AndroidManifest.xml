@@ -29,6 +29,16 @@
             android:taskAffinity=""
             android:theme="@style/TransparentTheme" />
 
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="Screen Brew durations"
+            android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".AwakeService"
             android:exported="false"
